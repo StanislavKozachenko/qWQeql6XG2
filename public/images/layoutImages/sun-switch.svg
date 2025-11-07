@@ -1,0 +1,9 @@
+<svg viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="15.000000" height="15.000000" fill="none" customFrame="#000000">
+    <defs>
+        <image id="image_2" width="15.000000" height="15.000000" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAABHNCSVQICAgIfAhkiAAAASdJREFUKJGtk8FthDAQRb+pwJZP3JwOkhK2gpSw28JWsJsKkhLoIEoFbAekA7hxsEeDOCI8yiGAzIZwSd7Rf77G/1sGdiCiak//EyrdYq19AgBm1gCOIqKzLOsAfBhjGmbWIlLOc9ls7vv+AAAhhLcYYz2OowOAGONjjLH03l+NMd1s/IH3/uq9r+q61ul527aOiCoiet00MrMLIdRt27pfdB1C4CkSVtcWkWcAtzzPmy2zMaZTShUiclzMyXNopdSmMaEDoIHvgrOkgEXYwU1zWBW3lSmFmR0RrTpZMieZSmZ2d0YtIu8AirQThTuI6ALgBOAGoJminAAU1tozM2tjTLfaTEQVM2tr7cswDAcAn5PU9H3/YK09A8A4juVuK/+C9373V30BxEmyjvpXMdwAAAAASUVORK5CYII=" />
+        <pattern id="pattern_2" width="1.000000" height="1.000000" image-fill-type="fill" patternContentUnits="objectBoundingBox">
+            <use transform="matrix(0.0666667,0,0,0.0666667,0,0)" xlink:href="#image_2" />
+        </pattern>
+    </defs>
+    <rect id="Светлая иконка" width="15.000000" height="15.000000" x="0.000000" y="0.000000" fill="url(#pattern_2)" />
+</svg>

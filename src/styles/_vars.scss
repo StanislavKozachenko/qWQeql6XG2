@@ -1,0 +1,76 @@
+/*
+ * _vars.scss
+ * Переменные для светлой и тёмной темы.
+ */
+
+/* Общие переменные */
+:root {
+    --radius: 8px;
+
+    /* Фон и текст */
+    --bg: rgba(245, 245, 245, 1);
+    --text: rgba(50, 50, 50, 1);
+    --light-text: rgba(255, 255, 255, 1);
+
+    /* Навигация */
+    --heading-submenu-bg: rgba(236, 236, 236, 1);
+    --heading-submenu-border: rgba(255, 255, 255, 1);
+    --heading-submenu-burger: rgba(18, 18, 18, 1);
+    --heading-button: rgba(27, 27, 27, 1);
+
+    /* Акценты */
+    --accent: rgba(25, 25, 25, 1);
+    --accent-dark: rgba(20, 20, 20, 1);
+    --accent-hovered: rgba(14, 14, 14, 1);
+    --button-bg-from: rgba(119, 0, 204, 1);
+    --button-bg-to: rgba(60, 0, 102, 1);
+    --accent-bg: rgba(242, 70, 2, 1);
+
+    /* Разное */
+    --label-bg: rgba(242, 70, 2, 1);
+    --label-text: rgba(255, 255, 255, 1);
+    --card-bg: rgba(255, 255, 255, 1);
+    --card-hint-bg: rgba(26, 26, 26, 1);
+    --link: rgba(115, 136, 255, 1);
+    --seo-bg: rgba(255, 255, 255, 1);
+    --footer-bg: rgba(0, 0, 0, 1);
+    --light-bg: rgba(236, 236, 236, 1);
+
+    /* Градиенты и декоративные */
+    --user-logo-gradient: linear-gradient(
+                    270deg,
+                    rgba(148, 0, 227, 1) 0%,
+                    rgba(82, 0, 125, 1) 100%
+    );
+}
+
+/* Тёмная тема */
+.theme--dark {
+    --bg: rgba(18, 18, 18, 1);
+    --text: rgba(175, 175, 175, 1);
+    --heading-submenu-bg: rgba(62, 62, 62, 1);
+    --heading-submenu-burger: rgba(27, 27, 27, 1);
+    --heading-submenu-border: rgba(18, 18, 18, 1);
+    --heading-button: rgba(27, 27, 27, 1);
+    --accent: rgba(175, 175, 175, 1);
+    --accent-dark: rgba(175, 175, 175, 1);
+    --button-bg-from: rgba(187, 134, 252, 1);
+    --button-bg-to: rgba(187, 134, 252, 1);
+    --date: rgba(175, 175, 175, 0.3);
+    --label-bg: rgba(249, 191, 2, 1);
+    --label-text: rgba(18, 18, 18, 1);
+    --card-bg: rgba(62, 62, 62, 1);
+    --seo-bg: rgba(27, 27, 27, 1);
+    --footer-bg: rgba(18, 18, 18, 1);
+    --link: rgba(58, 87, 255, 1);
+    --user-logo-gradient: rgba(187, 134, 252, 1);
+    --light-bg: rgba(0, 0, 0, 1);
+}
+
+/* Глобальные стили */
+body {
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

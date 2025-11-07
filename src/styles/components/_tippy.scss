@@ -1,0 +1,47 @@
+// Tippy
+@use '../mixins' as *;
+
+.tippy-box {
+    padding: 6px 10px;
+    border-radius: var(--radius);
+
+    .tippy-content {
+        padding: 0;
+    }
+}
+
+
+
+/* Тема dark */
+.tippy-box[data-theme~='dark'] {
+    background: rgba(26, 26, 26, 1);
+    color: rgba(255, 255, 255, 1);
+
+    .tippy-arrow {
+        color: rgba(26, 26, 26, 1);
+    }
+
+    .tippy-content {
+        @include font(10px, medium, 14px);
+
+        .tippy-link  {
+            color: rgba(80, 138, 255, 1);
+
+            @include font(10px, medium, 14px);
+        }
+    }
+}
+
+/* Тема accent */
+.tippy-box[data-theme~='accent'] {
+    background: rgba(242, 70, 2, 1);
+    color: rgba(255, 255, 255, 1);
+
+    .tippy-arrow {
+        color: rgba(242, 70, 2, 1);
+    }
+
+    .tippy-content {
+        @include font(10px, medium, 14px);
+    }
+}

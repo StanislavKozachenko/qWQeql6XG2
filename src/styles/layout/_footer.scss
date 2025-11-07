@@ -1,0 +1,30 @@
+// Footer.
+@use '../mixins' as *;
+
+.footer {
+    background: var(--footer-bg);
+
+    .content {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__text {
+        margin: 0;
+        color: var(--light-text);
+
+        @include font('xs', medium, 16px);
+    }
+
+    @include respond($to: sm) {
+        .content {
+
+            img {
+                max-width: 50px;
+            }
+        }
+    }
+}

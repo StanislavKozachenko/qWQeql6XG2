@@ -1,0 +1,162 @@
+// Products
+@use '../mixins' as *;
+
+.products {
+    margin-bottom: 40px;
+
+    &__title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 24px;
+    }
+
+    &__grid {
+        display: grid;
+        gap: 15px;
+
+        /* динамическая сетка без классов */
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+
+        @include respond($to: md) {
+            gap: 15px;
+        }
+
+        @include respond($to: sm) {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+    }
+
+    .product-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        display: flex;
+        gap: 8px;
+        flex-direction: column;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        padding: 14px;
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        &__img {
+            position: relative;
+            width: 100%;
+            background: var(--card-bg);
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                object-fit: cover;
+                display: block;
+            }
+        }
+
+        &__badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--label-bg);
+            color: var(--label-text);
+
+            @include font(10px, normal, 142.71%);
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+
+        &__body {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        &__name {
+            margin: 0;
+            color: (--text);
+            @include font('md', bold, 22px);
+        }
+
+        &__desc {
+            margin: 0;
+            color: (--text);
+            @include font('xs', regular, 14px);
+        }
+
+        &__footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        &__price {
+            color: (--text);
+            @include font('2xl', bold, 30px);
+        }
+    }
+
+    /* Кнопки */
+    .btn {
+        border: none;
+        border-radius: 5px;
+        padding: 7px 9px;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+        position: relative;
+        overflow: hidden;
+        @include font('xs', medium, 16px);
+
+        &:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.25) 50%,
+                    transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.6s ease;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+
+            &:before {
+                opacity: 1;
+                transform: translateX(50%);
+            }
+        }
+
+        &:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        &--primary {
+            background: linear-gradient(123.69deg, var(--button-bg-from), var(--button-bg-to) 100%);
+            color: var(--label-text);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        &--accent {
+            background: linear-gradient(123.69deg, var(--accent-bg), var(--accent-bg) 100%);
+            color: #fff;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+    }
+
+    @include respond($to: lg) {
+        .products__grid {
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+    }
+}

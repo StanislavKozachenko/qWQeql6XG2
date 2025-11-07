@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StoreFront</title>
+    <meta name="description" content="Витрина товаров — карусели, отзывы, SEO-блок"/>
+    <link rel="stylesheet" href="styles/styles.scss">
+    <link rel="icon" href="/images/logo.svg">
+
+    <!-- Инициализатор темы -->
+    <script>
+        (function () {
+            try {
+                let theme = localStorage.getItem('sf_theme');
+                if (theme === 'dark') document.documentElement.classList.add('theme--dark');
+
+                const icon = document.getElementById('themeIcon');
+                if (icon) icon.src = theme === 'dark' ? '/images/sun-switch.svg' : '/images/moon-switch.svg';
+            } catch (e) {
+                console.log(e.message.toString())
+            }
+        })();
+    </script>
+
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body class="page">
+<div id="preloader">
+    <div class="spinner"></div>
+</div>
+<div class="container">
+    <header class="header">
+        <a class="header__brand" href="/" aria-label="StoreFront">
+            <img src="/images/logo.svg" alt="StoreFront">
+        </a>
+
+        <!-- Навигация -->
+        <div class="header__content">
+            <nav class="header__nav">
+                <!-- Бургер -->
+                <button class="btn nav__burger" aria-label="Меню" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#">Фотосессии</a></li>
+                    <li class="nav__item"><a href="#">Соц.сети</a></li>
+                    <li class="nav__item nav__item--has-submenu">
+                        <button class="btn nav__link--submenu-toggle" aria-expanded="false">Сервисы</button>
+                        <ul class="nav__submenu">
+                            <li><a href="#">NanaBanana</a></li>
+                            <li><a href="#">Google Imagine</a></li>
+                            <li><a href="#">Flux 2.5 PRO</a></li>
+                            <li><a href="#">Higsfield soul</a></li>
+                            <li><a href="#">Seedream 4K</a></li>
+                            <li><a href="#">Runaway</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav__item"><a href="#">Клуб AI</a></li>
+                </ul>
+
+            </nav>
+
+            <!-- Кнопка темы -->
+            <button id="themeToggle" aria-label="Переключить тему" class="btn">
+                <img id="themeMoon" src="/images/layoutImages/moon-switch.svg" alt="Луна" class="theme-icon active">
+                <img id="themeSun" src="/images/layoutImages/sun-switch.svg" alt="Солнце" class="theme-icon">
+            </button>
+
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+
+        <section class="slider-section templates">
+
+            <div class="slider-section__header">
+
+                <h2 class="section__title slider-section__title">Выбери шаблон</h2>
+
+                <div class="slider-section__nav">
+
+                    <button class="btn slider-btn slider-btn--prev" aria-label="Назад"><img
+                            src="/images/layoutImages/arrow-left.svg" alt="arrow-left"></button>
+
+                    <button class="btn slider-btn slider-btn--next" aria-label="Вперёд"><img
+                            src="/images/layoutImages/arrow-right.svg" alt="arrow-right"></button>
+                </div>
+
+            </div>
+
+            <div class="slider-wrapper">
+
+                <div class="swiper" data-swiper="templates">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img src="/images/layoutImages/template-one.png" alt=""></div>
+                        <div class="swiper-slide"><img src="/images/layoutImages/template-two.png" alt=""></div>
+                        <div class="swiper-slide"><img src="/images/layoutImages/template-one.png" alt=""></div>
+                        <div class="swiper-slide"><img src="/images/layoutImages/template-two.png" alt=""></div>
+                        <div class="swiper-slide"><img src="/images/layoutImages/template-one.png" alt=""></div>
+                        <div class="swiper-slide"><img src="/images/layoutImages/template-two.png" alt=""></div>
+                        <div class="swiper-slide"><img src="/images/layoutImages/template-one.png" alt=""></div>
+                    </div>
+                </div>
+
+                <div class="slider-fade"></div>
+
+            </div>
+        </section>
+
+        <!-- Секция товаров -->
+        <section class="products">
+
+            <h2 class="section__title products__title">Товары</h2>
+
+            <div class="products__grid">
+
+                <article class="product-card">
+                    <div class="product-card__img">
+                        <img src="/images/productImages/hollywood-vision-image.png" alt="Hollywood Vision">
+                        <span class="product-card__badge">NEW</span>
+                    </div>
+                    <div class="product-card__body">
+                        <h3 class="product-card__name text-ellipsis">Hollywood Vision</h3>
+                        <p class="product-card__desc">Кинематографичный стиль с эффектом киностудии и мягким светом</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">3 900 ₽</span>
+                            <button class="btn btn--primary">Купить</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-card__img">
+                        <img src="/images/productImages/cyber-angel-image.png" alt="Cyber Angel">
+                        <span class="product-card__badge">NEW</span>
+                    </div>
+                    <div class="product-card__body">
+                        <h3 class="product-card__name text-ellipsis">Cyber Angel</h3>
+                        <p class="product-card__desc">Футуристические образы с сияющими акцентами и
+                            digital-эффектами</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">4 500 ₽</span>
+                            <button class="btn btn--primary">Купить</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-card__img">
+                        <img src="/images/productImages/dark-royal-image.png" alt="Dark Royal">
+                        <span class="product-card__badge">NEW</span>
+                    </div>
+                    <div class="product-card__body">
+                        <h3 class="product-card__name text-ellipsis">Dark Royal</h3>
+                        <p class="product-card__desc">Королевская эстетика в готическом стиле и глубокой светотенью</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">4 900 ₽</span>
+                            <button class="btn btn--primary">Купить</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-card__img">
+                        <img src="/images/productImages/neon-tokyo-image.png" alt="Neon Tokyo">
+                        <span class="product-card__badge">NEW</span>
+                    </div>
+                    <div class="product-card__body">
+                        <h3 class="product-card__name text-ellipsis">Neon Tokyo</h3>
+                        <p class="product-card__desc">Город будущего, неоновые улицы и динамичные кадры движения</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">3 700 ₽</span>
+                            <button class="btn btn--primary">Купить</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-card__img">
+                        <img src="/images/productImages/vogue-portrait-image.png" alt="Vogue Portrait">
+                        <span class="product-card__badge">NEW</span>
+                    </div>
+                    <div class="product-card__body">
+                        <h3 class="product-card__name text-ellipsis">Vogue Portrait</h3>
+                        <p class="product-card__desc">Минимализм, чистый фон, портрет уровня журнала Vogue</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">2 900 ₽</span>
+                            <button class="btn btn--primary">Купить</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-card__img">
+                        <img src="/images/productImages/mystical-forest-image.png" alt="Mystical Forest">
+                        <span class="product-card__badge">NEW</span>
+                    </div>
+                    <div class="product-card__body">
+                        <h3 class="product-card__name text-ellipsis">Mystical Forest</h3>
+                        <p class="product-card__desc">Эфирные образы в туманном лесу с фантазийной атмосферой</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">4 200 ₽</span>
+                            <button class="btn btn--primary">Купить</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-card__img">
+                        <img src="/images/productImages/millionaire-lifestyle-image.png" alt="Millionaire Lifestyle">
+                        <span class="product-card__badge">NEW</span>
+                    </div>
+                    <div class="product-card__body">
+                        <h3 class="product-card__name text-ellipsis">Millionaire Lifestyle</h3>
+                        <p class="product-card__desc">Роскошные интерьеры, дорогие аксессуары и эстетика успеха</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">5 500 ₽</span>
+                            <button class="btn btn--primary">Купить</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-card__img">
+                        <img src="/images/productImages/ai-supermodel-image.png" alt="AI Supermodel">
+                        <span class="product-card__badge">NEW</span>
+                    </div>
+                    <div class="product-card__body">
+                        <h3 class="product-card__name text-ellipsis">AI Supermodel</h3>
+                        <p class="product-card__desc">Точные fashion-позы, студийный свет, обложечная подача</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">3 300 ₽</span>
+                            <button class="btn btn--accent" id="tippy-preorder">Предзаказ</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Секция отзывов -->
+        <section class="slider-section reviews">
+
+            <div class="slider-section__header">
+
+                <h2 class="section__title slider-section__title">Отзывы участников клуба</h2>
+
+            </div>
+
+            <div class="slider-section__controls">
+
+                <button class="btn slider-btn slider-btn--prev" aria-label="Назад">
+                    <img src="/images/layoutImages/arrow-left.svg" alt="">
+                </button>
+
+                <div class="slider-wrapper">
+
+                    <div class="swiper" data-swiper="reviews">
+
+                        <div class="swiper-wrapper">
+
+                            <div class="swiper-slide review-card">
+                                <div class="review-card__content">
+                                    <div class="review-card__top">
+                                        <div class="review-card__avatar"></div>
+                                        <div class="review-card__info">
+                                            <p class="review-card__name text-ellipsis">Иван Сусанин</p>
+                                        </div>
+                                    </div>
+                                    <p class="review-card__text">
+                                        Я сэкономил кучу времени и получил 30 готовых образов за 5 минут.
+                                        Раньше такие съёмки занимали неделю и стоили как отпуск.
+                                    </p>
+                                </div>
+                                <span class="review-card__date">23.05.2025</span>
+                            </div>
+
+                            <div class="swiper-slide review-card">
+                                <div class="review-card__content">
+                                    <div class="review-card__top">
+                                        <div class="review-card__avatar"></div>
+                                        <div class="review-card__info">
+                                            <p class="review-card__name text-ellipsis">Александра Кирова</p>
+                                        </div>
+                                    </div>
+                                    <p class="review-card__text">
+                                        Я всегда стеснялась фотографироваться, но ИИ убрал все комплексы.
+                                        Осталось только внутреннее «вау» от себя новой.
+                                    </p>
+                                </div>
+                                <span class="review-card__date">23.05.2025</span>
+                            </div>
+
+                            <div class="swiper-slide review-card">
+                                <div class="review-card__content">
+                                    <div class="review-card__top">
+                                        <div class="review-card__avatar"></div>
+                                        <div class="review-card__info">
+                                            <p class="review-card__name text-ellipsis">Анита Русова</p>
+                                        </div>
+                                    </div>
+                                    <p class="review-card__text">
+                                        Каждый образ — как отдельная вселенная. Уже использую.
+                                    </p>
+                                </div>
+                                <span class="review-card__date">23.05.2025</span>
+                            </div>
+
+                            <div class="swiper-slide review-card">
+                                <div class="review-card__content">
+                                    <div class="review-card__top">
+                                        <div class="review-card__avatar"></div>
+                                        <div class="review-card__info">
+                                            <p class="review-card__name text-ellipsis">Ольга Р.</p>
+                                        </div>
+                                    </div>
+                                    <p class="review-card__text">
+                                        Моя аудитория в <a href="#" id="tippy-inst">Instagram*</a> в шоке —
+                                        все думают, что я была в Дубае на фотосессии. А это всё нейросеть!
+                                    </p>
+                                </div>
+                                <span class="review-card__date">07.08.2025</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="btn slider-btn slider-btn--next" aria-label="Вперёд">
+                    <img src="/images/layoutImages/arrow-right.svg" alt="">
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="container-fulfilled text-block">
+
+            <div class="content">
+
+                <h2 class="text-block__heading">Нейрофотосессии нового поколения: создайте уникальный образ без студии и
+                    фотографа</h2>
+
+                <p class="text-block__text">
+                    Нейрофотосессия — это инновационный способ получить профессиональные фотографии в любом стиле: от
+                    кинематографичных портретов до футуристических fashion-образов. С помощью искусственного интеллекта
+                    вы
+                    можете создать десятки вариантов внешности, локаций и атмосфер, не выходя из дома. Такие изображения
+                    подходят для социальных сетей, личного бренда, рекламы и визуального позиционирования. Используя
+                    нейросети, вы экономите время, получаете мгновенный результат и выделяетесь на фоне стандартного
+                    контента.</p>
+
+            </div>
+
+        </section>
+
+        <!-- SEO block / typography normalization -->
+        <section class="container-fulfilled seo" aria-labelledby="seo-heading">
+
+            <div class="content">
+
+                <h2 id="seo-heading">SEO: типографика и семантика</h2>
+                <p>Этот блок демонстрирует нормализованные заголовки и списки.</p>
+
+                <h3>Подзаголовок H3</h3>
+                <p>Параграф содержит обычный текст с корректными отступами. Длинные строки автоматически
+                    переносятся.</p>
+
+                <ul>
+                    <li>Пункт списка 1</li>
+                    <li>Пункт списка 2</li>
+                </ul>
+
+                <ol>
+                    <li>Нумерованный 1</li>
+                    <li>Нумерованный 2</li>
+                </ol>
+
+            </div>
+
+        </section>
+
+        <footer class="container-fulfilled footer">
+
+            <div class="content">
+                <img src="/images/logo.svg" alt="StoreFront"/>
+                <p class="footer__text">© <span id="year"></span> AI КЛУБ. Все права защищены</p>
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+/*
+ *  _theme.scss
+ *  Стили для тем.
+ */
+
+/* Урезание анимаций для пользователей с настройкой "prefers-reduced-motion" */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+// Базовые стили.
+body {
+    font-family: var(--font-base, "Inter", sans-serif), serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+.theme--dark #themeIcon {
+    content: url('../../public/images/layoutImages/sun-switch.svg');
+}
+
+html:not(.theme--dark) #themeIcon {
+    content: url('../../public/images/layoutImages/moon-switch.svg');
+}
+
+// Кнопки.
+.btn {
+    background: transparent;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    text-decoration: none;
+}

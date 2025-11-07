@@ -1,0 +1,27 @@
+@use '../mixins' as *;
+
+.text-block {
+    padding: 30px 14px;
+    background: var(--light-bg);
+
+    .content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    &__heading {
+        max-width: 695px;
+        margin: 0;
+        color: var(--accent);
+
+        @include font('4xl', bold, 38px);
+    }
+
+    &__text {
+        margin: 0;
+        color: var(--accent-dark);
+
+        @include font('sm', regular, 22px);
+    }
+}

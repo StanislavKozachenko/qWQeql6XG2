@@ -1,0 +1,63 @@
+/*
+ * styles.scss
+ * Общий файл стилей проекта.
+ */
+
+// Подключение остальных файлов-стилей.
+@use 'index' as *;
+
+.page {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform: translate(0, -49%);
+        background-image: url("../../public/images/layoutImages/background-banner-part.svg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        z-index: -1;
+    }
+
+    .section__title {
+        @include font('4xl', 'bold', 38px);
+        padding-top: 15px;
+    }
+
+    @include respond($from: 2500px) {
+        &::before {
+            top: -2rem;
+        }
+    }
+
+    @include respond($from: 3500px) {
+        &::before {
+            top: -4rem;
+        }
+    }
+
+    @include respond($to: md) {
+        &::before {
+            transform: translate(0, -49.5%);
+
+            top: 10px;
+        }
+    }
+}
+
+.main {
+    margin-top: 60px;
+}
+
+.seo {
+    padding: 40px 0 20px 0;
+    background: var(--seo-bg);
+}

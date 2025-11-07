@@ -1,0 +1,93 @@
+@use "sass:map";
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+// Размеры шрифтов.
+$font-sizes: (
+        'xs': 12px,
+        'sm': 14px,
+        'md': 16px,
+        'lg': 18px,
+        'xl': 20px,
+        '2xl': 22px,
+        '3xl': 26px,
+        '4xl': 28px,
+        '5xl': 32px,
+);
+
+// Толщина шрифтов.
+$font-weights: (
+        'thin': 100, 'light': 300, 'regular': 400,
+        'medium': 500, 'semibold': 600, 'bold': 700,
+        'extrabold': 800, 'black': 900
+);
+
+// Стиль шрифтов.
+$font-style: (
+        'normal': normal,
+        'italic': italic,
+        'oblique': oblique,
+);
+
+$font-family-manrope: Manrope, sans-serif;
+
+//Использование.
+@mixin font(
+    $size: 'base',
+    $weight: 'regular',
+    $line-height: null,
+    $style: null,
+    $family: $font-family-manrope
+) {
+    font-size: if(map.has-key($font-sizes, $size), map.get($font-sizes, $size), $size);
+    font-weight: if(map.has-key($font-weights, $weight), map.get($font-weights, $weight), $weight);
+    font-family: $family;
+    @if $line-height {
+        line-height: $line-height;
+    }
+    @if $style {
+        font-style: if(map.has-key($font-style, $style), map.get($font-style, $style), $style);
+    }
+}
+
+// Примеры.
+// @include font($size: 'xl', $weight: 'bold');
+// @include font($size: 'xl', $line-height: 100%);
+// @include font($size: 'xl');
+// @include font($style: 'italic');
+
+
+/*
+ *  Указываются брейкпоинты для @media-запросов.
+ *  Реализован миксин для удобного использования.
+ */
+
+$breakpoints: (
+        xs: 320px,
+        sm: 480px,
+        md: 768px,
+        lg: 1024px,
+        xl: 1440px,
+        xxl: 1536px
+);
+
+// Mixin для адаптивной стилизации: @include respond(md) { ... }
+@mixin respond($from: null, $to: null) {
+    $min: if($from != null and map.has-key($breakpoints, $from), map.get($breakpoints, $from), $from);
+    $max: if($to != null and map.has-key($breakpoints, $to), map.get($breakpoints, $to), $to);
+
+    @if $min != null and $max != null {
+        @media (min-width: $min) and (max-width: $max) {
+            @content;
+        }
+    } @else if $min != null {
+        @media (min-width: $min) {
+            @content;
+        }
+    } @else if $max != null {
+        @media (max-width: $max) {
+            @content;
+        }
+    } @else {
+        @warn "Не указан ни $from, ни $to в respond.";
+    }
+}
